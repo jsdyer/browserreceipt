@@ -70,7 +70,8 @@ def main():
                 pair.locator("#view").select_option("onlyBefore")
                 expect(pair.locator("#field-list")).to_contain_text("Not exposed")
                 expect(pair.locator("#field-list")).to_contain_text("Absent from export")
-                assert pair.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                assert pair.evaluate("document.documentElement.scrollWidth <= innerWidth"), pair.evaluate(
+                    "Array.from(document.querySelectorAll('body *')).filter(el => el.getBoundingClientRect().right > innerWidth).map(el => [el.tagName,el.id,el.className,el.getBoundingClientRect().right])")
                 pair.locator("#clear").click()
                 expect(pair.locator("#result")).to_be_hidden()
                 def upload(side, body):

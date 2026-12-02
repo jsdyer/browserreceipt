@@ -30,3 +30,15 @@
  .pair-result th:first-child { width: auto; }
  .pair-result th, .pair-result td { padding: .45rem .15rem; font-size: .8rem; overflow-wrap: normal; }
 }
+
+.pair-inputs label { grid-template-columns: minmax(0, 1fr); }
+.pair-inputs input { width: 100%; min-width: 0; }
+#group-summary { max-width: 100%; overflow-x: auto; }
+.pair-list dl { grid-template-columns: 4rem minmax(0, 1fr); }
+.compare-page select, .compare-page button { max-width: 100%; }
+@media (max-width: 380px) {
+ .pair-result table { table-layout: fixed; }
+ .pair-result th:first-child { width: 27%; }
+ .pair-result th, .pair-result td { overflow-wrap: anywhere; font-size: .76rem; }
+ .pair-result select { display: block; margin: .25rem 0 0; }
+}
