@@ -1,7 +1,7 @@
 {
   "id": "browserreceipt",
   "title": "Browser Privacy Checker",
-  "description": "Inspect what your browser reveals, compare privacy snapshots and check your public IP and network on demand.",
+  "description": "Inspect browser privacy settings, compare two saved receipts locally, and check your public IP and network on demand.",
   "category": "security",
   "tags": [
     "browser",
@@ -18,5 +18,15 @@
   "data_info": {
     "mode": "local",
     "detail": "Browser-reported values stay local; optional connection and DNS checks run only when requested."
-  }
+  },
+  "use_cases": [
+    {
+      "title": "What Is My IP Address and Internet Provider?",
+      "path": "what-is-my-ip/"
+    },
+    {
+      "title": "Compare two browser privacy receipts locally",
+      "path": "compare-receipts/"
+    }
+  ]
 }

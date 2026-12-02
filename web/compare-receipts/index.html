@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Compare two browser privacy receipts locally · CoolCode</title>
+  <meta name="description" content="Compare two Browser Receipt JSON files locally. See which settings changed, distinguish missing fields, and download a report containing only counts by category.">
+  <link rel="canonical" href="https://coolcode.ca/browserreceipt/compare-receipts/">
+  <link rel="stylesheet" href="../style.css"><script type="module" src="./compare.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to receipt comparison</a>
+  <header><a href="../">← Browser Privacy Checker</a><a href="https://coolcode.ca/">CoolCode</a></header>
+  <main class="compare-page" id="main">
+    <p class="eyebrow">BROWSER RECEIPT</p>
+    <h1>Compare two browser receipts</h1>
+    <p class="intro">See which settings differ between two saved captures. Both files stay in this tab.</p>
+    <p>Choose two JSON files exported by the <a href="../">Browser Privacy Checker</a>, or try the example below. This comparison reads the files you select and takes no measurements of this browser.</p>
+    <section class="pair-inputs" aria-label="Choose receipts to compare">
+      <label for="before-file"><strong>Before receipt</strong><input id="before-file" type="file" accept=".json,application/json"><span id="before-note">Choose the earlier export.</span></label>
+      <label for="after-file"><strong>After receipt</strong><input id="after-file" type="file" accept=".json,application/json"><span id="after-note">Choose the later export.</span></label>
+    </section>
+    <div class="toolbar"><button type="button" id="example">Try the worked example</button><button type="button" class="secondary" id="clear" disabled>Clear both receipts</button></div>
+    <p id="pair-status" role="status" aria-live="polite">Choose both files to compare them.</p>
+    <noscript><p>Enable JavaScript to compare files in this tab. The worked example and sources are readable below.</p></noscript>
+    <section id="result" hidden aria-labelledby="result-heading" class="pair-result">
+      <h2 id="result-heading">Comparison summary</h2>
+      <p>Each field counts once. Fields present in only one export can reflect an optional check or export choice.</p>
+      <div id="group-summary"></div>
+      <div class="toolbar"><button type="button" id="download-summary">Download counts only (JSON)</button></div>
+      <p class="pair-help">The download contains the category names and counts shown here, including totals. Field names, values, addresses, capture times and filenames are excluded. Categories can indicate which checks appeared.</p>
+      <details id="values"><summary>Show field names and receipt values in this tab</summary>
+        <p>Opening this section reveals the original differences, which may include network addresses when a file contains them.</p>
+        <label for="view">Show fields</label>
+        <select id="view"><option value="differences">All differences</option><option value="changed">Changed values</option><option value="onlyBefore">Only before</option><option value="onlyAfter">Only after</option><option value="same">Same values</option><option value="all">All fields</option></select>
+        <ul id="field-list" class="pair-list"></ul><p id="empty-fields" hidden>No fields in this view.</p>
+      </details>
+    </section>
+    <section class="pair-guide" aria-labelledby="guide-heading">
+      <h2 id="guide-heading">Worked example: a motion preference and a narrower window</h2>
+      <p>In the illustrative before receipt, the viewport is 1280 × 800 CSS pixels and reduced motion is off. In the after receipt, the viewport is 900 × 800 and reduced motion is on. The colour preference is the same in both. The first file alone includes an unexposed memory estimate. The second alone includes a geolocation permission state of “prompt”.</p>
+      <p>The comparison finds <strong>two changed values, one field only before, one only after and one unchanged</strong>. The missing memory field differs from a recorded “Not exposed” value. The permission entry records a state, not a location.</p>
+      <p>A page’s viewport width is measured in CSS pixels. The reduced-motion media query reflects a preference reported to the page. These fields can help explain a layout or animation difference. They cannot establish who used the browser.</p>
+      <p><a href="https://drafts.csswg.org/cssom-view/#dom-window-innerwidth">CSSOM View definition of viewport width</a> · <a href="https://www.w3.org/TR/mediaqueries-5/#prefers-reduced-motion">W3C reduced-motion preference</a> · <a href="https://www.w3.org/TR/permissions/#permission-state">W3C permission states</a></p>
+    </section>
+  </main>
+  <footer><a href="../">Capture a browser receipt</a> · <a href="https://coolcode.ca/">CoolCode</a></footer>
+</body>
+</html>

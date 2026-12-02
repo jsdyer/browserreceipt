@@ -1,14 +1,45 @@
 export const SCHEMA = 'coolcode.browserreceipt.v1';
 export const STORAGE = 'coolcode:browserreceipt:baseline:v1';
 export const displayValue = value => value == null ? 'Not exposed' : typeof value === 'boolean' ? (value ? 'Yes' : 'No') : String(value);
-export function compareReceipts(before, after) {
- const a=before?.values||{}, b=after?.values||{};
- return [...new Set([...Object.keys(a),...Object.keys(b)])].sort().filter(k=>JSON.stringify(a[k])!==JSON.stringify(b[k])).map(key=>({key,before:displayValue(a[key]),after:displayValue(b[key])}));
+const categories = new Set(['Browser', 'Privacy', 'Locale', 'Hardware', 'Display', 'Network', 'Capabilities', 'Media', 'Connection', 'DNS', 'Permissions']);
+const emptyCounts = () => ({changed: 0, onlyBefore: 0, onlyAfter: 0, same: 0});
+
+export function comparisonRows(before, after) {
+ const a = before.values, b = after.values;
+ return [...new Set([...Object.keys(a), ...Object.keys(b)])].sort().map(key => {
+  const hasBefore = Object.hasOwn(a, key), hasAfter = Object.hasOwn(b, key);
+  const kind = !hasBefore ? 'onlyAfter' : !hasAfter ? 'onlyBefore' : a[key] === b[key] ? 'same' : 'changed';
+  const prefix = key.split(' · ')[0];
+  const group = categories.has(prefix) ? prefix : 'Other';
+  const show = (value, present) => present ? displayValue(value) : 'Absent from export';
+  let first = show(a[key], hasBefore), second = show(b[key], hasAfter);
+  if (kind === 'changed' && first === second) {
+   first = JSON.stringify(a[key]); second = JSON.stringify(b[key]);
+  }
+  return {key, group, kind, before: first, after: second};
+ });
 }
+
+export function comparisonSummary(rows) {
+ const counts = emptyCounts(), categories = new Map();
+ for (const {kind, group} of rows) {
+  counts[kind]++;
+  if (!categories.has(group)) categories.set(group, emptyCounts());
+  categories.get(group)[kind]++;
+ }
+ return {schema: 'coolcode.browserreceipt.comparison-summary.v1', counts,
+  categories: [...categories].sort(([a], [b]) => a.localeCompare(b)).map(([category, totals]) => ({category, ...totals}))};
+}
+
+export function compareReceipts(before, after) {
+ return comparisonRows(before, after).filter(row => row.kind !== 'same')
+  .map(({key, before, after}) => ({key, before, after}));
+}
+
 export function validateReceipt(value) {
  if(!value||value.schema!==SCHEMA||typeof value.capturedAt!=='string'||!Number.isFinite(Date.parse(value.capturedAt))||!value.values||Array.isArray(value.values)||typeof value.values!=='object')throw new Error('This is not a Browser Receipt export.');
  const entries=Object.entries(value.values);
- if(entries.length>120||entries.some(([k,v])=>k.length>100||!['string','number','boolean'].includes(typeof v)&&v!==null||typeof v==='string'&&v.length>4000))throw new Error('The receipt contains unsupported values.');
+ if(entries.length>120||entries.some(([k,v])=>k.length>100||!['string','number','boolean'].includes(typeof v)&&v!==null||typeof v==='string'&&v.length>4000||typeof v==='number'&&!Number.isFinite(v)))throw new Error('The receipt contains unsupported values.');
  return {schema:SCHEMA,capturedAt:value.capturedAt,values:Object.fromEntries(entries)};
 }
 export function receiptJSON(receipt,includeNetwork=false) {

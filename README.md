@@ -3,10 +3,14 @@
 [Open Browser Receipt](https://coolcode.ca/browserreceipt/) — inspect what this browser exposes, save a local baseline, and compare after changing a privacy setting, browser or VPN.
 
 <!-- coolcode:guide -->
-Check your public IP and network on demand, or capture browser settings and compare them with a saved local baseline. Network fields are included in saved or exported receipts only when you select them.
+Check your public IP and network on demand, or capture browser settings and compare them with a saved local baseline. Network fields are included in saved or exported receipts only when you select them. Compare two exported receipts in a separate tab and download a category count summary without the original values, filenames or capture times.
 <!-- /coolcode:guide -->
 
 [Open the public IP check](https://coolcode.ca/browserreceipt/what-is-my-ip/).
+
+[Compare two saved browser receipts](https://coolcode.ca/browserreceipt/compare-receipts/) to check any two exported files without capturing the current browser or touching its saved baseline. The comparison page makes no external requests and stores nothing in browser storage. Each distinct field counts once as a changed value, present only before, present only after or unchanged. An explicitly unexposed value (null) is distinguishable from an absent field. Fewer fields can reflect optional checks, export choices or different tool versions.
+
+The counts-only JSON uses a separate summary schema. It includes only totals and fixed category labels (unrecognized groups become Other), with no original field names, values, capture timestamps or filenames. Open the optional detail locally to read the raw field changes. The interactive motion and viewport example uses illustrative receipts and links to the relevant W3C specifications.
 
 ## What works immediately
 
