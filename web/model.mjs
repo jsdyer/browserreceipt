@@ -58,3 +58,10 @@ export function observerURL(value) {
  if(url.protocol!=='https:'||url.username||url.password||url.search||url.hash||url.pathname!=='/')throw new Error('Use an HTTPS origin only, without a path, credentials or query.');
  return url.origin;
 }
+
+// Search labels only. The receipt itself stays intact for export and comparison.
+export function matchingFields(keys, text, category) {
+  const words = text.toLowerCase().trim().split(/\s+/);
+  return keys.filter(key => (!category || key.startsWith(category + ' · ')) &&
+    words.every(word => key.toLowerCase().includes(word)));
+}

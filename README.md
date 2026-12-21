@@ -12,6 +12,12 @@ Check your public IP and network on demand, or capture browser settings and comp
 
 The counts-only JSON uses a separate summary schema. It includes only totals and fixed category labels (unrecognized groups become Other), with no original field names, values, capture timestamps or filenames. Open the optional detail locally to read the raw field changes. The interactive motion and viewport example uses illustrative receipts and links to the relevant W3C specifications.
 
+## Review a receipt
+
+Choose **Review fields** and type part of a field name, such as “time zone”, or choose a category. Filters only change the displayed list. They stay in this tab and do not limit comparison, saving or export. Select **Clear filters** to restore all fields. After a permission check, IP lookup or DNS observation, a shortcut opens the corresponding category without repeating the check.
+
+**Compare or export** jumps directly to the baseline controls. The network checkbox controls inclusion of connection and DNS fields, independently of the display filters.
+
 ## What works immediately
 
 - Browser, display, locale, hardware estimates, privacy preferences and API/codec capabilities.

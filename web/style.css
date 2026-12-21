@@ -42,3 +42,132 @@
  .pair-result th, .pair-result td { overflow-wrap: anywhere; font-size: .76rem; }
  .pair-result select { display: block; margin: .25rem 0 0; }
 }
+
+/* The main receipt uses a violet display bezel and a perforated paper strip. */
+.checker {
+  --paper:#f4f3fb;
+  --surface:#fff;
+  --ink:#201945;
+  --muted:#555377;
+  --line:#cac9df;
+  --accent:#4936ac;
+  --mint:#a3ffe8;
+  --mono:ui-monospace,"Cascadia Mono",monospace;
+}
+.checker header,.checker main,.checker footer {width:min(100% - 2.5rem,70rem)}
+.checker header {padding:.8rem 0;font-size:.92rem;font-weight:650}
+.checker main {padding:1.35rem 0}
+.checker a {color:var(--accent);text-underline-offset:.17em}
+.checker a:hover {color:#161033}
+.checker .hero {
+  grid-template-columns:minmax(0,1.8fr) minmax(14rem,1fr);
+  grid-template-rows:1fr 1fr;
+  column-gap:1.25rem;
+  row-gap:0;
+  padding:1.5rem clamp(1rem,3.4vw,2.75rem);
+  background:radial-gradient(#c6c0ed 1px,transparent 1px) right top / 12px 12px;
+  background-color:#e5e2fc;
+  border:1px solid #c1b9f5;
+  border-radius:1.2rem;
+  position:relative;
+  isolation:isolate;
+}
+.checker .hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:linear-gradient(90deg,#e5e2fc 54%,transparent 75%);
+  z-index:-1;
+}
+.checker .overview {min-width:0;grid-column:1;grid-row:1/-1}
+.checker .eyebrow {margin:0;text-transform:uppercase;color:var(--accent);font-weight:800}
+.checker .hero .eyebrow::before {content:"";display:inline-block;width:2rem;height:.72rem;margin-right:.55rem;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px,currentColor 4px 5px,transparent 5px 8px)}
+.checker h1 {font-size:clamp(2.25rem,5.1vw,4.15rem);max-width:16ch;text-wrap:balance;line-height:1;letter-spacing:-.06em;margin:.4rem 0 .8rem}
+.checker .intro {font-size:1.07rem;line-height:1.45;max-width:32rem;margin:0 0 .8rem}
+.overview nav {display:flex;gap:.4rem 1.25rem;flex-wrap:wrap;font-size:.95rem;font-weight:700}
+.overview [data-coolcode-commitments] {margin:.55rem 0 0;line-height:1.25}.overview [data-coolcode-commitments] a {white-space:nowrap}
+.screen {grid-area:1/2/3/3;align-self:center;margin:-4rem auto 0;width:min(100%,22rem);aspect-ratio:360/202;background:center/contain no-repeat url("./viewfinder.svg")}
+.checker .summary {
+  grid-area:2/2;
+  align-self:start;
+  justify-self:center;
+  margin-top:clamp(1.25rem,4vw,3.25rem);
+  font:700 .92rem/1.4 var(--mono);
+  gap:.4rem;
+  text-align:center;
+  border:none;
+  padding:.75rem 1rem 1.2rem;
+  width:86%;
+  max-width:16rem;
+  background:linear-gradient(#d4cef5,white 12px) top / 100% calc(100% - 6px) no-repeat,
+    linear-gradient(135deg,white 50%,transparent 50%) bottom / 12px 6px repeat-x,
+    linear-gradient(225deg,white 50%,transparent 50%) bottom / 12px 6px repeat-x;
+  filter:drop-shadow(0 4px 3px #21195526);
+  border-top:4px solid var(--ink);
+}
+.checker .summary strong {font-weight:750;font-size:1.65rem;vertical-align:middle;letter-spacing:-.05em}
+#captured {color:var(--muted);font-size:.8rem;border-top:1px dashed #9292b1;padding-top:.45rem}
+.options {display:grid;grid-template-columns:1.25fr 1fr;gap:1.25rem;margin:1.25rem 0 .6rem}
+.options>div {display:flex;flex-direction:column;align-items:start;padding:.25rem 1.25rem}
+.options>div+div {border-left:1px solid var(--line);padding-left:2rem}
+.options h2 {margin:0;font-size:1.1rem}
+.options p {margin:.25rem 0 .75rem;color:var(--muted);font-size:.93rem}
+.options .toolbar,.options #connection {margin:auto 0 0}
+.checker button,.checker .file-button {border-radius:.5rem;border-color:#3a2b90;background:var(--accent)}
+.checker .secondary,.checker .file-button {background:var(--surface);color:var(--accent);border-color:#9892c4}
+.checker button:hover:enabled,.checker .file-button:hover {background:var(--ink);color:white}
+.feedback {display:flex;gap:.55rem 1rem;flex-wrap:wrap;align-items:center;padding:.55rem 1.25rem;background:#daf8ee;border-radius:.5rem}
+.feedback #status {margin:0;color:#164d40;font-weight:550}
+.checker #view-updated {min-height:2.25rem;padding:.25rem .55rem;background:#164d40;border-color:#164d40}
+.checker .notice {margin:.85rem 0;padding:.65rem 1.25rem;border:0;border-bottom:1px solid var(--line)}
+#fields,#compare {scroll-margin-top:1rem}
+#fields h2,#compare h2 {font-size:1.6rem;line-height:1.2;margin:.45rem 0 .75rem}
+#fields {padding-top:.65rem}
+.filters {display:grid;grid-template-columns:1.2fr 1fr auto;gap:.6rem 1rem;align-items:end}
+.filters label {font-size:.9rem;font-weight:700;min-width:0}
+.filters input,.filters select {display:block;width:100%;margin-top:.25rem;height:2.8rem;color:var(--ink);background:white;border:1px solid #9391b0;border-radius:.5rem;padding:.5rem;font:400 1rem system-ui}
+.filters select:focus-visible {outline:3px solid #b46c18;outline-offset:4px}
+.counter {display:flex;flex-wrap:wrap;gap:.25rem 1rem;justify-content:space-between;align-items:center;font-size:.92rem;font-weight:620;margin:.75rem 0}
+#field-matches {margin:0;color:var(--muted)}
+.checker .cards {margin:.85rem 0;align-items:start}
+.checker .receipt-card {padding:0;background:white;border-radius:.8rem;border:1px solid var(--line);overflow:hidden;box-shadow:0 3px 0 #2620550a}
+.receipt-card h3 {padding:.55rem 1rem;margin:0;color:white;background:var(--ink);font:650 1rem/1.5 var(--mono)}
+.receipt-card h3::before {content:"";display:inline-block;background:var(--mint);border-radius:50%;margin:0 .55rem .12rem 0;width:.55rem;height:.55rem}
+.receipt-card dl {margin:0;padding:0 1rem}
+.receipt-card dl>div {display:grid;grid-template-columns:32% minmax(0,1fr);gap:.5rem;padding:.75rem 0}
+.receipt-card dl>div+div {border-top:1px dashed var(--line)}
+.receipt-card dt {margin:0;font-size:.88rem;overflow-wrap:anywhere}
+.receipt-card dd {margin:0;font-size:.9rem}
+.receipt-card dd small {font-size:.83rem}
+.checker .comparison {border:1px solid #c1b9f5;border-radius:1rem;background:#e5e2fc}
+.checker .check input {flex:none;accent-color:var(--accent)}
+.checker .file-button {min-width:0}
+.checker .file-button input {width:100%}
+.changes li {overflow-wrap:anywhere}
+@media(max-width:760px) {
+  .checker header,.checker main,.checker footer {width:calc(100% - 1.5rem)}
+  .checker main {padding:.8rem 0}
+  .checker header {gap:.25rem .6rem;font-size:.85rem}
+  .checker .hero {display:block;padding:1rem;background:#e5e2fc}
+  .screen {float:right;margin:.65rem -.55rem 0 .25rem;width:37%}
+  .checker h1 {font-size:clamp(1.85rem,7.2vw,2.75rem);max-width:none;line-height:1.05;margin-bottom:.5rem}
+  .checker .intro {font-size:.95rem;clear:both;margin:0 0 .5rem}
+  .overview nav {gap:.15rem .7rem;font-size:.87rem}
+  .checker .summary {margin:.75rem 0 0;grid-template-columns:auto 1fr;display:grid;align-items:center;gap:.25rem .75rem;width:100%;max-width:none;padding:.45rem .6rem .8rem;font-size:.8rem}
+  .checker .summary strong {font-size:1.2rem}
+  #captured {padding:0;border:0;font-size:.78rem;font-weight:500;text-wrap:balance}
+  .options {grid-template-columns:1fr;margin:.9rem 0 .6rem;gap:.9rem}
+  .options>div,.options>div+div {border:0;padding:0 .25rem}
+  .options p {margin:.1rem 0 .5rem;line-height:1.4}
+  .options .toolbar {gap:.4rem}
+  .checker button,.checker .file-button {padding:.55rem .65rem;font-size:.86rem}
+  .feedback,.checker .notice {padding:.6rem .75rem}
+  .filters {grid-template-columns:minmax(0,1fr) auto;gap:.4rem .6rem}
+  .filters label:first-child {grid-column:1/-1}
+  .checker .cards {grid-template-columns:minmax(0,1fr)}
+  .checker .comparison {padding:1rem}
+}
+@media(max-width:420px) {
+  .receipt-card dl>div {grid-template-columns:1fr;gap:.2rem}
+}

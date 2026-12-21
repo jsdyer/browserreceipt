@@ -36,3 +36,14 @@ test('counts summary strips values, custom labels, network data, timestamps and 
  assert.equal(comparisonRows(weird, receipt({})).filter(x => x.kind === 'onlyBefore').length, 2);
  assert.deepEqual(comparisonSummary(comparisonRows(receipt({}), receipt({}))).categories, []);
 });
+
+test('field filters match labels across groups without changing the full receipt', async () => {
+  const {matchingFields} = await import('../web/model.mjs');
+  const keys = ['Browser · Languages', 'Locale · Time zone', 'Network · Browser online'];
+  assert.deepEqual(matchingFields(keys, ' zONE time ', ''), [keys[1]]);
+  assert.deepEqual(matchingFields(keys, 'browser', 'Network'), [keys[2]]);
+  assert.deepEqual(matchingFields(keys, '', 'Browser'), [keys[0]]);
+  assert.deepEqual(matchingFields(keys, 'unknown', ''), []);
+  assert.deepEqual(matchingFields(keys, '', ''), [...keys]);
+  assert.equal(keys.length,3);
+});

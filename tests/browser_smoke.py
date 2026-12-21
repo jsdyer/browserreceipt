@@ -22,6 +22,13 @@ def main():
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 assert int(page.locator("#count").inner_text())>=30
                 assert not any("workers.dev" in u or "probe.example" in u for u in requests)
+                page.locator("#field-search").fill("zone Time")
+                expect(page.locator("#receipt dt:visible")).to_have_text("Time zone")
+                page.locator("#field-category").select_option("Browser")
+                expect(page.locator("#none")).to_be_visible()
+                page.locator("#reset-fields").click()
+                expect(page.locator("#field-search")).to_be_focused()
+                assert not any("workers.dev" in u or "probe.example" in u for u in requests)
                 page.locator("#save").click()
                 assert "0 changed fields" in page.locator("#baseline").inner_text()
                 page.set_viewport_size({"width":1100,"height":900})
@@ -31,9 +38,13 @@ def main():
                 assert "Saved" in page.locator("#baseline").inner_text()
                 page.route("**/api/browserreceipt/connection",lambda r:r.fulfill(json={"data":{"ip":"192.0.2.17","asn":64501,"organization":"Test network","country":"CA","colo":"YVR","http":"HTTP/2","tls":"TLSv1.3"}}))
                 page.locator("#connection").click()
+                page.locator("#view-updated").click()
+                expect(page.locator("#field-category")).to_have_value("Connection")
                 page.get_by_text("192.0.2.17",exact=True).wait_for()
+                assert sum("workers.dev" in u for u in requests)==1
                 with page.expect_download() as event:page.locator("#export").click()
                 data=json.loads(Path(event.value.path()).read_text())
+                assert "Locale · Time zone" in data["values"]
                 assert not any(k.startswith("Connection ·") for k in data["values"])
                 page.locator("#include-network").check()
                 with page.expect_download() as event:page.locator("#export").click()
